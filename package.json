@@ -1,0 +1,21 @@
+{
+  "name": "match-deck",
+  "version": "1.0.0",
+  "description": "Tiny, dependency-free Tinder-style swipe card deck for the web (touch, mouse and keyboard).",
+  "main": "src/match-deck.js",
+  "style": "src/match-deck.css",
+  "files": [
+    "src"
+  ],
+  "keywords": [
+    "swipe",
+    "tinder",
+    "cards",
+    "card-stack",
+    "swipe-cards",
+    "pointer-events",
+    "vanilla-js",
+    "no-dependencies"
+  ],
+  "license": "MIT"
+}

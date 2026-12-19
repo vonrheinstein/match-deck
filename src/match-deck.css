@@ -1,0 +1,110 @@
+/* match-deck v1.0.0 – MIT License */
+.md-deck {
+  --md-radius: 18px;
+  --md-like: #1fb978;
+  --md-nope: #ec4c5c;
+  --md-super: #3b82f6;
+  --md-text: #fff;
+  --md-shadow: 0 12px 32px rgba(17, 24, 39, .18);
+  position: relative;
+  width: min(360px, 92vw);
+  aspect-ratio: 3 / 4.2;
+  margin: 0 auto;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.md-deck:focus-visible { box-shadow: 0 0 0 3px rgba(59, 130, 246, .45); border-radius: var(--md-radius); }
+
+.md-card {
+  --i: 0;
+  --like: 0;
+  --nope: 0;
+  --super: 0;
+  position: absolute;
+  inset: 0;
+  z-index: calc(10 - var(--i));
+  overflow: hidden;
+  border-radius: var(--md-radius);
+  background: #e5e7eb;
+  box-shadow: var(--md-shadow);
+  color: var(--md-text);
+  touch-action: none;
+  pointer-events: none;
+  transform: translateY(calc(var(--i) * 12px)) scale(calc(1 - var(--i) * .05));
+  transform-origin: 50% 100%;
+  transition: transform .42s cubic-bezier(.2, .75, .25, 1), opacity .42s ease;
+  -webkit-user-drag: none;
+}
+.md-card.is-top { pointer-events: auto; cursor: grab; }
+.md-card.is-dragging { cursor: grabbing; transition: none; }
+.md-card.is-gone { z-index: 20; pointer-events: none; transition: transform .5s cubic-bezier(.2, .7, .3, 1), opacity .5s ease; }
+.md-card.is-new { opacity: 0; transform: translateY(calc(var(--i) * 12px + 16px)) scale(calc(.92 - var(--i) * .05)); transition: none; }
+
+.md-photo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background-size: cover;
+  background-position: center;
+}
+.md-initial {
+  font: 600 clamp(96px, 34vw, 150px)/1 Georgia, "Times New Roman", serif;
+  color: rgba(255, 255, 255, .72);
+  text-shadow: 0 6px 30px rgba(0, 0, 0, .12);
+}
+.md-info {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 56px 20px 20px;
+  background: linear-gradient(to top, rgba(10, 12, 20, .78), rgba(10, 12, 20, .45) 55%, rgba(10, 12, 20, 0));
+  text-align: left;
+}
+.md-name { margin: 0; font: 700 26px/1.15 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: inherit; }
+.md-age { font-weight: 400; opacity: .9; }
+.md-city { margin: 4px 0 0; font: 400 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; opacity: .9; }
+.md-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+.md-tags li { padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .2); font: 500 13px/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; backdrop-filter: blur(4px); }
+
+.md-stamp {
+  position: absolute;
+  top: 26px;
+  padding: 4px 12px;
+  border: 4px solid currentColor;
+  border-radius: 10px;
+  font: 800 30px/1.1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, .12);
+  opacity: 0;
+  pointer-events: none;
+}
+.md-stamp--like { left: 22px; color: var(--md-like); transform: rotate(-14deg); opacity: var(--like); }
+.md-stamp--nope { right: 22px; color: var(--md-nope); transform: rotate(14deg); opacity: var(--nope); }
+.md-stamp--super { top: auto; bottom: 150px; left: 50%; color: var(--md-super); transform: translateX(-50%) rotate(-6deg); opacity: var(--super); }
+
+.md-deck.is-empty::after {
+  content: attr(data-empty);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 2px dashed #cbd5e1;
+  border-radius: var(--md-radius);
+  color: #64748b;
+  font: 500 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.md-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-card, .md-card.is-gone { transition: opacity .2s ease; }
+}
